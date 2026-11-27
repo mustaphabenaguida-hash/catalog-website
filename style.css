@@ -1,0 +1,125 @@
+/* ---------- Colors & basics (change colors here) ---------- */
+:root {
+  --bg: #faf7f2;
+  --paper: #ffffff;
+  --stage: #efe9df;
+  --ink: #2b2622;
+  --muted: #6f665d;
+  --line: #e6dfd3;
+  --accent: #8a5a32;
+  --serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+  --sans: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; scroll-padding-top: 1rem; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 1rem/1.65 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+.wrap { width: min(1080px, 100% - 2.5rem); margin-inline: auto; }
+
+/* ---------- Header ---------- */
+.header { border-bottom: 1px solid var(--line); background: var(--paper); }
+.header-inner {
+  display: flex; align-items: baseline; justify-content: space-between;
+  gap: 1rem; padding: 1.1rem 0;
+}
+.brand { font: 600 1.45rem/1.2 var(--serif); letter-spacing: .01em; }
+.tag {
+  font-size: .72rem; letter-spacing: .2em; text-transform: uppercase; color: var(--muted);
+}
+
+/* ---------- Welcome ---------- */
+.welcome { text-align: center; padding: 4.5rem 0 3rem; }
+.eyebrow {
+  font-size: .75rem; letter-spacing: .24em; text-transform: uppercase;
+  color: var(--accent); margin-bottom: 1rem;
+}
+h1 { font: 500 clamp(2.3rem, 6vw, 3.7rem)/1.08 var(--serif); letter-spacing: -.005em; }
+.lead { max-width: 33rem; margin: 1.25rem auto 0; color: var(--muted); }
+.actions {
+  display: flex; flex-wrap: wrap; justify-content: center;
+  gap: .75rem; margin-top: 2.25rem;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: 0 1.7rem;
+  border: 1px solid var(--ink); border-radius: 999px;
+  background: transparent; color: var(--ink);
+  font: 500 .95rem/1 var(--sans); text-decoration: none; cursor: pointer;
+  transition: background .2s, color .2s, border-color .2s;
+}
+.btn:hover { background: var(--ink); color: #fff; }
+.btn-primary { background: var(--ink); color: #fff; }
+.btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+.btn:disabled:hover { background: transparent; color: var(--ink); }
+.btn-small { min-height: 42px; padding: 0 1.3rem; font-size: .88rem; }
+
+/* ---------- Reading area ---------- */
+.frame {
+  background: var(--stage);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: clamp(.5rem, 2vw, 1.25rem);
+  box-shadow: 0 24px 50px -28px rgba(60, 40, 20, .35);
+}
+#pdfFrame {
+  display: block; width: 100%;
+  height: min(88vh, 1000px); min-height: 520px;
+  border: 0; border-radius: 6px; background: #fff;
+}
+.cover {
+  display: grid; justify-items: center; gap: 1rem;
+  padding: 1rem 0 .5rem; color: var(--muted);
+  font-size: .92rem; text-decoration: none;
+}
+.cover img {
+  width: min(100%, 420px); height: auto; border-radius: 6px;
+  box-shadow: 0 14px 34px -14px rgba(40, 25, 10, .45);
+}
+.cover span { letter-spacing: .04em; }
+
+/* ---------- QR code ---------- */
+.qr { margin: 3rem auto 4rem; }
+.qr-card {
+  display: flex; align-items: center; gap: 1.75rem;
+  max-width: 640px; margin-inline: auto; padding: 1.5rem;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px;
+}
+#qrCanvas {
+  flex: none; width: 168px; height: 168px;
+  border: 1px solid var(--line); border-radius: 8px; background: #fff;
+}
+.qr-text h2 { font: 500 1.7rem/1.2 var(--serif); }
+.qr-text p { color: var(--muted); font-size: .95rem; margin-top: .25rem; }
+.qr-text .note { color: var(--accent); font-size: .83rem; margin-top: .6rem; }
+.qr-text .btn { margin-top: 1rem; }
+
+/* ---------- Footer ---------- */
+.footer {
+  text-align: center; padding: 2rem 1rem 2.5rem;
+  color: var(--muted); font-size: .85rem; border-top: 1px solid var(--line);
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 600px) {
+  .welcome { padding: 3rem 0 2rem; }
+  .header-inner { flex-direction: column; align-items: flex-start; gap: .1rem; }
+  .actions { flex-direction: column; }
+  .actions .btn { width: 100%; }
+  .qr-card { flex-direction: column; text-align: center; }
+  .qr-text .btn { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .btn { transition: none; }
+}

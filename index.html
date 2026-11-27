@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product Catalog · Handcrafted Collection</title>
+  <meta name="description" content="Browse, download and share our product catalog.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Header: edit the two texts below to change your catalog title -->
+  <header class="header">
+    <div class="wrap header-inner">
+      <span class="brand">Handcrafted Collection</span>
+      <span class="tag">Product Catalog</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Welcome -->
+    <section class="welcome wrap">
+      <p class="eyebrow">Welcome</p>
+      <h1>Our Product Catalog</h1>
+      <p class="lead">Thank you for your interest. Browse the full collection below, download a copy for later, or share it with someone who might like it.</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="viewBtn" href="#catalog">View Catalog</a>
+        <a class="btn" href="catalog.pdf" download="Catalog.pdf">Download PDF</a>
+        <button class="btn" id="shareBtn" type="button">Share Catalog</button>
+      </div>
+    </section>
+
+    <!-- Reading area -->
+    <section class="reader wrap" id="catalog" aria-label="Catalog">
+      <div class="frame">
+        <!-- Computers: the PDF is shown here -->
+        <iframe id="pdfFrame" title="Product catalog (PDF)" hidden></iframe>
+
+        <!-- Phones and tablets: tap the cover to open the PDF in the device's own viewer -->
+        <a class="cover" id="cover" href="catalog.pdf" target="_blank" rel="noopener" hidden>
+          <img src="assets/cover.jpg" width="720" height="1019" alt="Catalog cover">
+          <span>Tap to open the catalog</span>
+        </a>
+
+        <noscript><p class="cover"><a href="catalog.pdf">Open the catalog (PDF)</a></p></noscript>
+      </div>
+    </section>
+
+    <!-- QR code -->
+    <section class="qr wrap" aria-label="QR code">
+      <div class="qr-card">
+        <canvas id="qrCanvas" width="200" height="200" aria-label="QR code linking to this catalog"></canvas>
+        <div class="qr-text">
+          <h2>Scan to open</h2>
+          <p>Point your phone camera at the code to open this catalog.</p>
+          <p class="note" id="qrNote" hidden></p>
+          <button class="btn btn-small" id="qrDownload" type="button">Download QR code</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">Thank you for visiting.</footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
